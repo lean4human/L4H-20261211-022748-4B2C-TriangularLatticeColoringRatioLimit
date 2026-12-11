@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-022748-4B2C-TriangularLatticeColoringRatioLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the exact value of $\\lim_{n\\to\\infty} f(n)/n$. The formal target is $\\lim_{n\\to\\infty} f(n)/n=0$.",
+          "title": "The limiting ratio for triangular lattice colorings",
+          "value": "The minimum palette size grows without bound, as shown in the paper. The exact limit shows that this growth is sublinear in the number of rows."
+        },
+        "zh": {
+          "statement": "确定 $\\lim_{n\\to\\infty} f(n)/n$ 的精确值。形式化目标是证明 $\\lim_{n\\to\\infty} f(n)/n=0$。",
+          "title": "三角格最少着色数与行数之比的极限",
+          "value": "论文证明最少着色数无界增长。精确极限表明，它相对于行数是次线性增长的。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gaston A. Brouwer",
+          "Jonathan Joe",
+          "Abby A. Noble",
+          "Matt Noble"
+        ],
+        "locator": "The second sentence of Question 3 on page 8 in Section 2.",
+        "path": "README.md",
+        "prior_credit": "Brouwer, Joe, Noble and Noble posed the exact limit question and obtained an upper bound of one third. They credit Braxton Carrigan and also cite the Lyall–Magyar student research program for the underlying minimum-color question. The exact value zero follows from a four-coloring of residues modulo five and its iteration on base-five digits.",
+        "revision": "bc6f80884536a7bf9f149b7914ab2ee2ad8a95c1",
+        "sha256": "d408439d56ef015a6711795f4d1982f2f7cf966d380aa1e2d9f27ec6cc136414"
+      },
+      "state": "preparing",
+      "target_digest": "529381b82fc83c3fc5281e41c12e4b447ffd6efa0faf2480170d721d2d5247ee"
+    }
+  }
 }
