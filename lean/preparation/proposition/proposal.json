@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, take the following patch of the unit triangular lattice in the Euclidean plane.\n\n$$T_n=\\left\\{\\left(i+\\frac{j}{2},\\frac{\\sqrt{3}\\,j}{2}\\right)\\,\\middle|\\, i,j\\in\\mathbb{Z}_{\\ge 0},\\ i+j<n\\right\\}.$$",
+      "id": "patch",
+      "lean_fragment": "  let Point (n : ℕ) : Type := {p : ℕ × ℕ // p.1 + p.2 < n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A coloring with a palette of $k$ colors assigns one of those colors to each point. Unused colors are allowed.",
+      "id": "palette",
+      "lean_fragment": "  let paletteSizes (n : ℕ) : Set ℕ :=\n    {k | ∃ color : Point n → Fin k,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A proper coloring uses at least two colors on every triple of distinct points that forms an equilateral triangle, including every orientation and side length.",
+      "id": "properness",
+      "lean_fragment": "  let squaredDistance (p q : ℕ × ℕ) : ℤ :=\n    let dx : ℤ := (p.1 : ℤ) - (q.1 : ℤ)\n    let dy : ℤ := (p.2 : ℤ) - (q.2 : ℤ)\n    dx ^ 2 + dx * dy + dy ^ 2\n  let paletteSizes (n : ℕ) : Set ℕ :=\n    {k | ∃ color : Point n → Fin k,\n      ∀ p q r : Point n, p ≠ q → p ≠ r → q ≠ r →\n        squaredDistance p.val q.val = squaredDistance p.val r.val →\n        squaredDistance p.val q.val = squaredDistance q.val r.val →\n        ¬ (color p = color q ∧ color p = color r)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f(n)$ be the least $k$ admitting a proper coloring of $T_n$.",
+      "id": "minimum",
+      "lean_fragment": "  ∃ f : ℕ → ℕ,\n    (∀ n : ℕ, 0 < n → IsLeast (paletteSizes n) (f n)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the exact value of $\\lim_{n\\to\\infty} f(n)/n$. The formal target is $\\lim_{n\\to\\infty} f(n)/n=0$.",
+      "id": "limit",
+      "lean_fragment": "  ∃ f : ℕ → ℕ,\n    (∀ n : ℕ, 0 < n → IsLeast (paletteSizes n) (f n)) ∧\n      Filter.Tendsto\n        (fun n : ℕ => (f (n + 1) : ℝ) / ((n + 1 : ℕ) : ℝ))\n        Filter.atTop (nhds (0 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c33d8ee7dca617cd72f2408beb9a921f067fbb84",
+  "reading": {
+    "en": {
+      "contribution": "The target characterizes the attained minimum palette size for every positive row count and asks for a proof that the real ratio converges to zero. A zero limit establishes sublinear growth in the number of rows.",
+      "credit": "Gaston A. Brouwer, Jonathan Joe, Abby A. Noble, and Matt Noble posed the exact-limit question and gave the one-third bound. For the underlying minimum-color question, they credit Braxton Carrigan and cite the 2005 student research program of Neil Lyall and Akos Magyar.",
+      "motivation": "Theorem 2.2 shows that the minimum palette size tends to infinity. The paper bounds the asymptotic ratio of that size to the number of rows by one third. The second sentence of Question 3 asks for its exact limit.",
+      "statement": "Determine the exact value of $\\lim_{n\\to\\infty} f(n)/n$. The formal target is $\\lim_{n\\to\\infty} f(n)/n=0$.",
+      "title": "The limiting ratio for triangular lattice colorings"
+    },
+    "zh": {
+      "contribution": "形式化目标准确刻画每个正整数行数下能达到的最少着色数，并要求证明该数与行数的实数比值趋于零。零极限推出最少着色数相对于行数次线性增长。",
+      "credit": "Gaston A. Brouwer、Jonathan Joe、Abby A. Noble 与 Matt Noble 提出精确极限问题，并给出三分之一的上界。关于基础最少着色问题，论文归功于 Braxton Carrigan，并引述 Neil Lyall 与 Akos Magyar 的 2005 年学生研究项目。",
+      "motivation": "定理 2.2 证明最少着色数趋于无穷。论文给出它与行数之比的渐近上界三分之一。问题 3 的第二句询问这一比值的精确极限。",
+      "statement": "确定 $\\lim_{n\\to\\infty} f(n)/n$ 的精确值。形式化目标是证明 $\\lim_{n\\to\\infty} f(n)/n=0$。",
+      "title": "三角格最少着色数与行数之比的极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-022748-4B2C-TriangularLatticeColoringRatioLimit",
+  "review_scope": {
+    "boundary_cases": "A single point needs one color. For positive row counts the palette of size zero is impossible. The zero-row patch is outside the paper's domain and the index shift also excludes a zero denominator.",
+    "correspondence": {
+      "conclusion": "The target establishes existence and exact value zero of the real limit for the uniquely determined sequence of minimum palette sizes. IsLeast includes attainment and the lower bound against every other feasible size.",
+      "correspondence": "Positive row counts index the same sequence in both presentations. Shifting the natural index by one enumerates precisely those counts and preserves convergence. Casting both terms to real numbers implements the quotient in the paper.",
+      "definitions": "The paper's n-row patch is the image of nonnegative lattice coordinates of sum below n. The exact integer squared distance dx²+dx·dy+dy² describes all Euclidean equilateral triples under that embedding.",
+      "hypotheses": "All positive integer row counts are included. The only conditions on a tested triple are three distinct lattice points and equal side lengths. Its coloring is admissible exactly when such a triple uses at least two colors.",
+      "reviewer": "site-review-jOnhefXEL6qhE56A_-xGcEKPpayjarHRQKaTPeua-j4",
+      "scope": "Question 1 defines the minimum palette size. The second sentence of Question 3 asks for the exact limit of its ratio to the row count over all positive integers. The preceding sentence asks for a single row count whose ratio is strictly below one third. The zero limit implies the threshold condition.",
+      "source_statement": "The second sentence of Question 3 on page 8 in Section 2 asks for the value of the limit of f(n)/n as n tends to infinity."
+    },
+    "dependencies": "Expanding the Euclidean squared norm gives dx² + dx·dy + dy² under the injective lattice embedding. The Lean target imports Mathlib and specifies the proposition. The supplied written argument uses a finite coloring modulo five, its lift to base-five digits, and the squeeze theorem.",
+    "domains": "Row counts are positive natural numbers. Point coordinates and palette sizes are natural numbers, signed coordinate differences and squared distances are integers, and quotients and the limit are real.",
+    "nonvacuity": "Every positive row count has finitely many points and an injective coloring, hence the feasible sizes have a unique attained minimum. A unit equilateral triangle exists for each row count at least two.",
+    "preparer": "site-publication-c33d8ee7dca617cd72f2408beb9a921f067fbb84",
+    "reviewer": "site-review-jOnhefXEL6qhE56A_-xGcEKPpayjarHRQKaTPeua-j4",
+    "source_sha256": "659ea1a850391a18b8ab8c357bba9a5928f13226b6b08f11cd15b18566c524aa",
+    "target_digest": "529381b82fc83c3fc5281e41c12e4b447ffd6efa0faf2480170d721d2d5247ee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gaston A. Brouwer",
+      "Jonathan Joe",
+      "Abby A. Noble",
+      "Matt Noble"
+    ],
+    "locator": "The second sentence of Question 3 on page 8 in Section 2.",
+    "path": "README.md",
+    "prior_credit": "Brouwer, Joe, Noble and Noble posed the exact limit question and obtained an upper bound of one third. They credit Braxton Carrigan and also cite the Lyall–Magyar student research program for the underlying minimum-color question.",
+    "revision": "c33d8ee7dca617cd72f2408beb9a921f067fbb84",
+    "sha256": "659ea1a850391a18b8ab8c357bba9a5928f13226b6b08f11cd15b18566c524aa"
+  },
+  "source_digest": "659ea1a850391a18b8ab8c357bba9a5928f13226b6b08f11cd15b18566c524aa",
+  "sources": {
+    "README.md": {
+      "sha256": "659ea1a850391a18b8ab8c357bba9a5928f13226b6b08f11cd15b18566c524aa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Point (n : ℕ) : Type := {p : ℕ × ℕ // p.1 + p.2 < n}\n  let squaredDistance (p q : ℕ × ℕ) : ℤ :=\n    let dx : ℤ := (p.1 : ℤ) - (q.1 : ℤ)\n    let dy : ℤ := (p.2 : ℤ) - (q.2 : ℤ)\n    dx ^ 2 + dx * dy + dy ^ 2\n  let paletteSizes (n : ℕ) : Set ℕ :=\n    {k | ∃ color : Point n → Fin k,\n      ∀ p q r : Point n, p ≠ q → p ≠ r → q ≠ r →\n        squaredDistance p.val q.val = squaredDistance p.val r.val →\n        squaredDistance p.val q.val = squaredDistance q.val r.val →\n        ¬ (color p = color q ∧ color p = color r)}\n  ∃ f : ℕ → ℕ,\n    (∀ n : ℕ, 0 < n → IsLeast (paletteSizes n) (f n)) ∧\n      Filter.Tendsto\n        (fun n : ℕ => (f (n + 1) : ℝ) / ((n + 1 : ℕ) : ℝ))\n        Filter.atTop (nhds (0 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "529381b82fc83c3fc5281e41c12e4b447ffd6efa0faf2480170d721d2d5247ee"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "论文证明最少着色数随行数增大而无界增长。若该比值极限为零，则最少着色数相对于行数是次线性增长的。"
         }
       },
+      "review": {
+        "boundary_cases": "A single point needs one color. For positive row counts the palette of size zero is impossible. The zero-row patch is outside the paper's domain and the index shift also excludes a zero denominator.",
+        "correspondence": {
+          "conclusion": "The target establishes existence and exact value zero of the real limit for the uniquely determined sequence of minimum palette sizes. IsLeast includes attainment and the lower bound against every other feasible size.",
+          "correspondence": "Positive row counts index the same sequence in both presentations. Shifting the natural index by one enumerates precisely those counts and preserves convergence. Casting both terms to real numbers implements the quotient in the paper.",
+          "definitions": "The paper's n-row patch is the image of nonnegative lattice coordinates of sum below n. The exact integer squared distance dx²+dx·dy+dy² describes all Euclidean equilateral triples under that embedding.",
+          "hypotheses": "All positive integer row counts are included. The only conditions on a tested triple are three distinct lattice points and equal side lengths. Its coloring is admissible exactly when such a triple uses at least two colors.",
+          "reviewer": "site-review-jOnhefXEL6qhE56A_-xGcEKPpayjarHRQKaTPeua-j4",
+          "scope": "Question 1 defines the minimum palette size. The second sentence of Question 3 asks for the exact limit of its ratio to the row count over all positive integers. The preceding sentence asks for a single row count whose ratio is strictly below one third. The zero limit implies the threshold condition.",
+          "source_statement": "The second sentence of Question 3 on page 8 in Section 2 asks for the value of the limit of f(n)/n as n tends to infinity."
+        },
+        "dependencies": "Expanding the Euclidean squared norm gives dx² + dx·dy + dy² under the injective lattice embedding. The Lean target imports Mathlib and specifies the proposition. The supplied written argument uses a finite coloring modulo five, its lift to base-five digits, and the squeeze theorem.",
+        "domains": "Row counts are positive natural numbers. Point coordinates and palette sizes are natural numbers, signed coordinate differences and squared distances are integers, and quotients and the limit are real.",
+        "evidence": {
+          "audit_sha256": "c5c5236bd3a00e996d7910f13a922c815d7dc0fced7067691a164d3e2e3b3696",
+          "owner_pull_request": 1,
+          "proposal_sha256": "09691690811beb7f6dbef187bb20f7bfb46ff1ab00acc0f87faa8caf91903aa7"
+        },
+        "nonvacuity": "Every positive row count has finitely many points and an injective coloring, hence the feasible sizes have a unique attained minimum. A unit equilateral triangle exists for each row count at least two.",
+        "preparer": "site-publication-c33d8ee7dca617cd72f2408beb9a921f067fbb84",
+        "reviewer": "site-review-jOnhefXEL6qhE56A_-xGcEKPpayjarHRQKaTPeua-j4",
+        "source_sha256": "659ea1a850391a18b8ab8c357bba9a5928f13226b6b08f11cd15b18566c524aa",
+        "target_digest": "529381b82fc83c3fc5281e41c12e4b447ffd6efa0faf2480170d721d2d5247ee"
+      },
       "source": {
         "authors": [
           "Gaston A. Brouwer",
@@ -37,7 +61,7 @@
         "revision": "c33d8ee7dca617cd72f2408beb9a921f067fbb84",
         "sha256": "659ea1a850391a18b8ab8c357bba9a5928f13226b6b08f11cd15b18566c524aa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "529381b82fc83c3fc5281e41c12e4b447ffd6efa0faf2480170d721d2d5247ee"
     }
   }

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 时仅有原点。自然数零对应空块，在最小色集条件的 0<n 前提下不参与原题。",
+      "clause": "patch",
+      "conclusion": "格坐标和欧氏格点由线性无关的两条单位基向量一一对应，三角格点集与论文图一及其 n 行推广相符。",
+      "definitions": "将格坐标 (i,j) 送到 (i+j/2, √3 j/2)，两基向量长度为一且夹角为六十度。",
+      "dependencies": "Nat × Nat 与 subtype 给出有限格坐标，平面嵌入由冻结题面给定，几何关系在目标中通过平方距离表达。",
+      "hypotheses": "要求 i+j<n 等价于坐标和至多 n−1，恰好得到从顶点数起每层多一个点的 n 层三角格。",
+      "nonvacuity": "固定 j 后有 n−j 个点，合计 n(n+1)/2 个格点。每个正行数都有原点且点集有限。",
+      "quantifiers": "行数遍历所有正整数。每个行数对应两个坐标分量皆为自然数的一整块有限格点。",
+      "scope_and_credit": "论文第 1 节问题 1 与图一确定基础对象，第 2 节问题 3 沿用同一个 T_n。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正行数的点集非空，因而 k=0 无法提供着色。k=1 对单点可行，两行已有单位等边三角形。",
+      "clause": "palette",
+      "conclusion": "允许未使用的标签与最少实际用色数相容。将实际用到的像重新编号即可得到同样恰当的更小色集。",
+      "definitions": "Fin k 的元素是 k 个可用颜色标签。函数对每个点恰好选取一个标签，允许未取到某些标签。",
+      "dependencies": "点型由 Point n 给定，Fin k 给出有限颜色标签。比较标签是否相等即可检验单色性。",
+      "hypotheses": "着色函数在整块点集上定义，色集大小指可选标签的数量，具体可行性另由后续三元组条件约束。",
+      "nonvacuity": "对有限点集给各点分配互异标签，任意三个互异点都通过恰当性条件，故存在可行色集。",
+      "quantifiers": "候选 k 遍历全体自然数，对每个纳入集合的 k 都要求存在定义在完整 Point n 上的颜色函数。",
+      "scope_and_credit": "用可选色集计数落实论文问题 1 对最少用色数的定义，沿用 Carrigan 与 Lyall–Magyar 的基础提问背景。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "重合点被排除。三个互异共线点不能有三条等长的正边，因此两项等式也排除了退化情形。",
+      "clause": "properness",
+      "conclusion": "三点同色当且仅当 p 的颜色同时等于 q 和 r 的颜色，Lean 排除此合取即要求至少两种颜色。",
+      "definitions": "欧氏位移是 (dx+dy/2, √3 dy/2)，其平方范数展开为 dx²+dx·dy+dy²，正是 Lean 中的整数表达式。",
+      "dependencies": "先把自然坐标强制转换为整数再相减，负位移得以保留。二次式是精确代数表达，各方位与尺度采用同一规则。",
+      "hypotheses": "三项不等式保证点互异，两项平方边长等式使三边等长。相等的非负平方距离等价于相等的欧氏边长。",
+      "nonvacuity": "只要 n≥2，原点与两条单位基向量的端点组成等边三角形，恰当着色条件已有实例可检验。",
+      "quantifiers": "对完整 Point n 的所有有序三元组逐一施加条件，三点互异时便覆盖每个无序三角形。",
+      "scope_and_credit": "论文第 1 节第 2 页明确禁止所有方向的单色等边三角形，并单独提及只禁止水平底边的早期变体。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点的最小色集大小为一。f(0) 可任意延拓，极限中的 n+1 也始终落在正行数域内。",
+      "clause": "minimum",
+      "conclusion": "f(n) 的值既能由某个恰当着色达到，又无法再减少，等于论文定义的最少颜色数。",
+      "definitions": "paletteSizes n 收录全部可行的 k。IsLeast 同时要求 f(n) 属于该集合且小于等于其中每个元素。",
+      "dependencies": "这一对应依赖有限点集、paletteSizes 的可行性定义、自然数良序和 IsLeast 的成员条件。",
+      "hypotheses": "点集有限且存在逐点异色着色，确保候选集合非空。自然数的良序性给出唯一的最小值。",
+      "nonvacuity": "每个正行数都存在唯一最小值，且任意两个满足该条件的 f 在正行数上逐点相同。",
+      "quantifiers": "同一自然数列 f 对每一个正行数满足 IsLeast，量词允许任意行数并对该行数的所有可行色集比较。",
+      "scope_and_credit": "最小值定义沿用第 1 节问题 1，供问题 3 的比值使用。固定声明 f(12)=4 只确定一个函数值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "索引零对应一行且分母为一。丢去任意有限前段或改变 f(0) 都不影响 atTop 收敛。",
+      "clause": "limit",
+      "conclusion": "证明 Tendsto 直接确定极限存在且精确等于零。其否定在逻辑上只排除候选值零，已核对的书面论证给出肯定方向。",
+      "definitions": "分子和分母均转成实数再相除，所得实数列收敛至零的邻域滤子。索引平移保留原数列的极限。",
+      "dependencies": "几何恰当性依赖前述平方距离等式。逐位构造依赖模五各向异性及有限颜色表，再由实数夹逼得到极限。",
+      "hypotheses": "正行数上的最小值由前一合取固定且唯一，分母 n+1 大于零，极限条件无额外的存在性或正性假设。",
+      "nonvacuity": "模五四色表通过独立穷举检验，逐位着色对 n≤5^m 给出 f(n)≤4^m。取 5^(m−1)<n≤5^m 后，实数比值由 0 与 5(4/5)^m 夹逼。",
+      "quantifiers": "Tendsto 在自然数的 atTop 滤子上量化所有充分大的索引，n+1 依次遍历全部正整数行数。",
+      "scope_and_credit": "四位作者在第 2 节第 8 页提出精确极限问题并给出三分之一上界。同席书面论证覆盖零极限，现有固定材料缺用于登记文献解答角色的公开版本与作者归属。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "09691690811beb7f6dbef187bb20f7bfb46ff1ab00acc0f87faa8caf91903aa7",
+  "repository": "lean4human/L4H-20261211-022748-4B2C-TriangularLatticeColoringRatioLimit",
+  "reviewer_operation": "site-review-jOnhefXEL6qhE56A_-xGcEKPpayjarHRQKaTPeua-j4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "arXiv:2405.12321v1 第 1 节定义 n 行三角格、恰当着色及最少颜色数。第 2 节第 8 页问题 3 第二句要求确定实数比值序列的精确极限。冻结目标用 IsLeast 对每个正整数行数同时要求可达性和极小性，再用实数商在 atTop 收敛至零表示该精确答案。n+1 遍历全部正行数，三元组约束覆盖所有方向和边长。同席书面论证的模五二次型各向异性使首次不同的数位得到三个互异且平方距离相等的剩余类。独立穷举 2300 个剩余类三元组，200 个符合等距条件且全部通过四色表。对每个 n>1 取满足 5^(m−1)<n≤5^m 的 m，逐位着色给出 0≤f(n)/n≤5(4/5)^m，因此该比值趋零。证明冻结目标直接给出原问的存在性和精确值。逻辑上的否证可排除零这一候选值，书面证明已核实实际答案为零。前一句只要求某个行数的比值小于三分之一，零极限蕴含该条件。所引原版给出三分之一渐近上界并留下精确值问题。有限行数的固定 Lean 声明仅确定 f(12)=4。",
+  "source_digest": "659ea1a850391a18b8ab8c357bba9a5928f13226b6b08f11cd15b18566c524aa",
+  "target_id": "proposition"
+}
